@@ -1,6 +1,17 @@
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
+  # 【1. image_processing の警告を解消】
+  # Active Storage の画像リサイズ機能を無効にする
+  config.active_storage.variant_processor = :disabled
+
+  # 【2. sassc のエラーを解消】
+  # CSSの圧縮（コンパイル）に :dartsass を使うよう明示的に指定する
+  config.assets.css_compressor = :dartsass
+
+
+
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Code is not reloaded between requests.
