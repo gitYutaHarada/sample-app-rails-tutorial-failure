@@ -6,10 +6,8 @@ Rails.application.configure do
   config.active_storage.variant_processor = :disabled
 
   # 【2. sassc のエラーを解消】
-  # CSSの圧縮（コンパイル）に :dartsass を使うよう明示的に指定する
-  config.assets.css_compressor = :dartsass
-
-
+  # SprocketsによるCSS圧縮を無効にする (dartsass-railsが圧縮を行うため)
+  config.assets.css_compressor = nil
 
 
   # Settings specified here will take precedence over those in config/application.rb.
